@@ -1,0 +1,36 @@
+sourceSets {
+    launcher
+}
+
+def applicationJar = tasks.named('jar', Jar)
+applicationJar.configure {
+    destinationDirectory = layout.buildDirectory.dir('internal/jar')
+}
+
+def installed = tasks.named('installDist', Sync)
+def executableJar = tasks.register('windowsExecutableJar', Jar) {
+    group = 'distribution'
+    description = 'Builds the double-clickable Windows x64 JAR.'
+    archiveFileName = applicationJar.flatMap { it.archiveFileName }
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    manifest.attributes('Main-Class': 'org.packettranslater.launcher.WindowsJarLauncher')
+    from(sourceSets.launcher.output)
+    from('LICENSE', 'NOTICE', 'README.md')
+    from(installed) {
+        include 'lib/**', 'qt/**'
+        into 'payload'
+    }
+    doFirst {
+        def root = installed.get().destinationDir
+        def required = ['qt/bin/Qt6Core.dll', 'qt/bin/Qt6Gui.dll', 'qt/bin/Qt6Widgets.dll',
+                        'qt/plugins/platforms/qwindows.dll']
+        def missing = required.findAll { !new File(root, it).isFile() }
+        if (!missing.isEmpty()) {
+            throw new GradleException('Cannot build the Windows JAR. Missing Qt files: ' + missing.join(', '))
+        }
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn executableJar
+}

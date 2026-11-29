@@ -1,0 +1,222 @@
+QWidget#window, QDialog#sourcePicker {
+    background: #f3f6f5;
+    color: #172b27;
+}
+
+QLabel#title {
+    color: #162924;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+QLabel#subtitle {
+    color: #51645e;
+    font-size: 13px;
+}
+
+QFrame#form {
+    background: #ffffff;
+    border: 1px solid #d6e2de;
+    border-radius: 14px;
+}
+
+QLabel#fieldLabel {
+    color: #263b35;
+    font-weight: 600;
+    padding-top: 5px;
+}
+
+QLineEdit, QComboBox, QSpinBox, QPushButton {
+    min-height: 32px;
+    border: 1px solid #cbdad5;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1b332c;
+    padding: 4px 11px;
+    selection-background-color: #d1efe3;
+    selection-color: #173b30;
+}
+
+QLineEdit:hover, QComboBox:hover, QSpinBox:hover {
+    border-color: #97aca5;
+}
+
+QComboBox {
+    padding-right: 27px;
+}
+
+QComboBox::drop-down {
+    width: 26px;
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: url(:desktop/chevron.png);
+    width: 10px;
+    height: 6px;
+}
+
+QSpinBox#parallelism {
+    min-height: 24px;
+    padding-right: 25px;
+}
+
+QSpinBox#parallelism::up-button, QSpinBox#parallelism::down-button {
+    subcontrol-origin: padding;
+    width: 21px;
+    background: #f1f6f4;
+    border-left: 1px solid #cbdad5;
+}
+
+QSpinBox#parallelism::up-button {
+    subcontrol-position: top right;
+    border-top-right-radius: 6px;
+}
+
+QSpinBox#parallelism::down-button {
+    subcontrol-position: bottom right;
+    border-bottom-right-radius: 6px;
+}
+
+QSpinBox#parallelism::up-button:hover, QSpinBox#parallelism::down-button:hover {
+    background: #e5efeb;
+}
+
+QSpinBox#parallelism::up-arrow {
+    image: url(:desktop/chevron-up.png);
+    width: 10px;
+    height: 6px;
+}
+
+QSpinBox#parallelism::down-arrow {
+    image: url(:desktop/chevron.png);
+    width: 10px;
+    height: 6px;
+}
+
+QPushButton {
+    background: #f1f6f4;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background: #e5efeb;
+    border-color: #9db5ad;
+}
+
+QPushButton:pressed {
+    background: #d9e8e3;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QPushButton:focus {
+    border-color: #16785f;
+}
+
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QPushButton:disabled {
+    color: #687872;
+    background: #edf0ef;
+    border-color: #dce4e1;
+}
+
+QPushButton#primary {
+    background: #126b54;
+    border-color: #126b54;
+    color: #ffffff;
+    min-width: 96px;
+    min-height: 33px;
+}
+
+QPushButton#primary:hover {
+    background: #0e5946;
+}
+
+QPushButton#primary:pressed {
+    background: #0b4739;
+}
+
+QPushButton#primary:focus {
+    border: 2px solid #073f32;
+    padding: 3px 10px;
+}
+
+QPushButton#primary:disabled {
+    background: #e1ebe7;
+    border-color: #dbe5e1;
+    color: #5b6e66;
+}
+
+QPushButton#detailsButton {
+    min-height: 24px;
+    color: #12624e;
+    padding: 3px 10px;
+}
+
+QLabel#status {
+    color: #536963;
+}
+
+QLabel#status[state="success"] {
+    color: #12674f;
+    font-weight: 600;
+}
+
+QLabel#status[state="error"] {
+    color: #a53030;
+}
+
+QProgressBar#progress {
+    min-height: 5px;
+    max-height: 5px;
+    border: none;
+    border-radius: 2px;
+    background: #deeae5;
+}
+
+QProgressBar#progress::chunk {
+    background: #288168;
+    border-radius: 2px;
+}
+
+QPlainTextEdit {
+    color: #304641;
+    background: #ffffff;
+    border: 1px solid #d6e2de;
+    border-radius: 8px;
+    padding: 7px;
+}
+
+QPlainTextEdit QScrollBar:vertical {
+    width: 7px;
+    background: transparent;
+}
+
+QPlainTextEdit QScrollBar::handle:vertical {
+    min-height: 24px;
+    background: #b9ccc3;
+    border-radius: 3px;
+}
+
+QPlainTextEdit QScrollBar::add-line:vertical, QPlainTextEdit QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QTreeView#sourceTree, QComboBox QAbstractItemView {
+    background: #ffffff;
+    color: #203a32;
+    selection-background-color: #dcf0e8;
+    selection-color: #173b30;
+    border: 1px solid #cbdad5;
+}
+
+QTreeView#sourceTree {
+    border-radius: 7px;
+    padding: 4px;
+}
+
+QTreeView#sourceTree::item {
+    min-height: 25px;
+}
+
+QLabel#pickerHint {
+    color: #536963;
+}

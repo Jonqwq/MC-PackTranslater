@@ -1,0 +1,73 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.DigestInputStream
+import java.security.MessageDigest
+
+// This wheel supplies Qt's MSVC x64 libraries. The application does not use Python bindings.
+def wheelName = 'PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl'
+def wheelUrl = 'https://files.pythonhosted.org/packages/8e/0f/5d8c6da7586e57ee032643e0c0e62335ef1a1add1a980160ddd1654f1d8d/' + wheelName
+def expectedHash = '3c0fae5550aff69f2166f46476c36e0ef56ce73d84829eac4559770b0c034b07'
+def archive = layout.projectDirectory.file(".gradle/qt/${wheelName}")
+def offline = gradle.startParameter.offline
+
+def sha256 = { path ->
+    def digest = MessageDigest.getInstance('SHA-256')
+    new DigestInputStream(Files.newInputStream(path), digest).withCloseable {
+        it.transferTo(OutputStream.nullOutputStream())
+    }
+    HexFormat.of().formatHex(digest.digest())
+}
+
+def download = tasks.register('downloadWindowsQt') {
+    description = 'Fetches and verifies the Qt 6.8.3 Windows x64 runtime archive.'
+    inputs.property('url', wheelUrl)
+    inputs.property('sha256', expectedHash)
+    outputs.file(archive)
+
+    doLast {
+        def destination = archive.asFile.toPath()
+        if (Files.isRegularFile(destination) && sha256(destination) == expectedHash) {
+            return
+        }
+        if (offline) {
+            throw new GradleException('Qt 6.8.3 is missing from the local cache. Run once online or set QT_HOME.')
+        }
+        Files.createDirectories(destination.parent)
+        def temporary = Files.createTempFile(destination.parent, 'qt-', '.download')
+        try {
+            def connection = URI.create(wheelUrl).toURL().openConnection()
+            connection.connectTimeout = 15000
+            connection.readTimeout = 30000
+            connection.inputStream.withCloseable {
+                Files.copy(it, temporary, StandardCopyOption.REPLACE_EXISTING)
+            }
+            if (sha256(temporary) != expectedHash) {
+                throw new GradleException('The downloaded Qt archive failed SHA-256 verification.')
+            }
+            Files.move(temporary, destination, StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            Files.deleteIfExists(temporary)
+        }
+    }
+}
+
+tasks.register('prepareWindowsQt', Sync) {
+    description = 'Stages the required Qt Widgets DLLs and the Windows platform plugin.'
+    dependsOn download
+    into layout.buildDirectory.dir('qt-runtime')
+    includeEmptyDirs = false
+    from(zipTree(archive)) {
+        include 'PySide6/Qt6Core.dll', 'PySide6/Qt6Gui.dll', 'PySide6/Qt6Widgets.dll'
+        include 'PySide6/msvcp140*.dll', 'PySide6/vcruntime140*.dll'
+        include 'PySide6/plugins/platforms/qwindows.dll'
+        eachFile {
+            relativePath = name == 'qwindows.dll'
+                    ? new RelativePath(true, 'plugins', 'platforms', name)
+                    : new RelativePath(true, 'bin', name)
+        }
+    }
+    from('gradle/qt-LGPL-3.0-only.txt') {
+        into 'licenses'
+        rename { 'LGPL-3.0-only.txt' }
+    }
+}

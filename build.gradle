@@ -1,0 +1,94 @@
+plugins {
+    id 'application'
+}
+
+group = 'org.packettranslater'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+def qtJambiVersion = '6.8.3'
+def osName = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def arch = System.getProperty('os.arch')
+def qtArch = switch (arch) {
+    case 'amd64', 'x86_64' -> 'x64'
+    case 'aarch64', 'arm64' -> 'arm64'
+    default -> null
+}
+def qtPlatform = osName.contains('mac') ? 'macos' :
+        qtArch == null ? null :
+        osName.startsWith('windows') ? "windows-${qtArch}" :
+        osName.contains('linux') ? "linux-${qtArch}" : null
+def qtHome = providers.gradleProperty('qtHome').orElse(providers.environmentVariable('QT_HOME'))
+def provisionWindowsQt = qtPlatform == 'windows-x64' && !qtHome.isPresent()
+if (provisionWindowsQt) {
+    apply from: 'gradle/windows-qt.gradle'
+}
+
+def desktopJvmArgs = ['--enable-native-access=ALL-UNNAMED']
+if (osName.contains('mac')) {
+    desktopJvmArgs += '-XstartOnFirstThread'
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.14.0'
+    implementation "io.qtjambi:qtjambi:${qtJambiVersion}"
+
+    if (qtPlatform != null) {
+        runtimeOnly "io.qtjambi:qtjambi-native-${qtPlatform}:${qtJambiVersion}"
+    }
+}
+
+application {
+    mainClass = 'org.packettranslater.Main'
+    applicationDefaultJvmArgs = desktopJvmArgs
+}
+
+// IntelliJ's delegated Application runner registers a separate JavaExec task.
+tasks.withType(JavaExec).configureEach {
+    if (name != 'run') {
+        jvmArgs desktopJvmArgs
+    }
+    if (qtHome.isPresent()) {
+        systemProperty 'packettranslater.qtHome', file(qtHome.get()).absolutePath
+    } else if (provisionWindowsQt) {
+        def runtime = tasks.named('prepareWindowsQt', Sync)
+        dependsOn runtime
+        systemProperty 'packettranslater.qtHome', layout.buildDirectory.dir('qt-runtime').get().asFile.absolutePath
+    }
+}
+
+distributions {
+    main {
+        contents {
+            from('LICENSE', 'NOTICE', 'README.md')
+            if (provisionWindowsQt) {
+                from(tasks.named('prepareWindowsQt')) {
+                    into 'qt'
+                }
+            } else if (osName.startsWith('windows') && qtHome.isPresent()) {
+                from(file(qtHome.get())) {
+                    into 'qt'
+                    include 'bin/Qt6Core.dll', 'bin/Qt6Gui.dll', 'bin/Qt6Widgets.dll'
+                    include 'bin/msvcp140*.dll', 'bin/vcruntime140*.dll'
+                    include 'plugins/platforms/qwindows.dll', 'LICENSE*', 'LICENSES/**', 'licenses/**'
+                }
+            }
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = name == 'compileLauncherJava' ? 8 : 17
+}
+
+if (qtPlatform == 'windows-x64') {
+    apply from: 'gradle/windows-jar.gradle'
+}
+
+test {
+    useJUnitPlatform()
+}
