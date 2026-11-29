@@ -78,10 +78,16 @@ final class WindowsJava {
         return Files.isRegularFile(bin.resolve("java.exe")) && Files.isRegularFile(bin.resolve("javaw.exe"));
     }
 
+    static void usePrivateTemp(ProcessBuilder builder, Path directory) {
+        builder.environment().put("TEMP", directory.toString());
+        builder.environment().put("TMP", directory.toString());
+    }
+
     private static boolean probe(Path bin, Path log) throws InterruptedException {
         try {
-            Process probe = new ProcessBuilder(bin.resolve("javaw.exe").toString(), "-XshowSettings:properties", "-version")
-                    .redirectErrorStream(true).redirectOutput(log.toFile()).start();
+            ProcessBuilder builder = new ProcessBuilder(bin.resolve("javaw.exe").toString(), "-XshowSettings:properties", "-version");
+            usePrivateTemp(builder, log.getParent());
+            Process probe = builder.redirectErrorStream(true).redirectOutput(log.toFile()).start();
             try {
                 if (!probe.waitFor(5, TimeUnit.SECONDS) || probe.exitValue() != 0) {
                     return false;

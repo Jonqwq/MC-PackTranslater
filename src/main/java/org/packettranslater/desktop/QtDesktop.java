@@ -1,5 +1,6 @@
 package org.packettranslater.desktop;
 
+import io.qt.core.QCoreApplication;
 import io.qt.gui.QFont;
 import io.qt.widgets.QApplication;
 
@@ -25,7 +26,8 @@ public final class QtDesktop {
                 QApplication.shutdown();
             }
         } catch (IOException | LinkageError | RuntimeException e) {
-            System.err.println("无法启动 Qt 界面：" + e.getMessage());
+            String message = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+            System.err.println("无法启动 Qt 界面：" + message);
             System.err.println("请使用包含 Qt 运行库的安装包，或将 QT_HOME 指向 Qt 6.8 的安装目录。");
             return 1;
         }
@@ -33,7 +35,6 @@ public final class QtDesktop {
 
     static void initialize() throws IOException {
         Path home = runtimeHome();
-        String[] arguments = {};
         if (home != null) {
             Path libraries = Files.isDirectory(home.resolve("bin")) && Files.exists(home.resolve("bin/Qt6Core.dll"))
                     ? home.resolve("bin") : home.resolve("lib");
@@ -43,9 +44,10 @@ public final class QtDesktop {
             if (System.getProperty("io.qt.library-path-override") == null) {
                 System.setProperty("io.qt.library-path-override", libraries.toString());
             }
-            Path platforms = home.resolve("plugins/platforms");
-            if (Files.isDirectory(platforms)) {
-                arguments = new String[]{"-platformpluginpath", platforms.toString()};
+            Path plugins = home.resolve("plugins");
+            if (Files.isDirectory(plugins.resolve("platforms"))) {
+                // Register the path directly so QtJambi does not have to encode it into argv.
+                QCoreApplication.addLibraryPath(plugins.toString());
             }
         }
         String style;
@@ -55,7 +57,7 @@ public final class QtDesktop {
             }
             style = new String(input.readAllBytes(), StandardCharsets.UTF_8);
         }
-        QApplication application = QApplication.initialize("PacketTranslater", arguments);
+        QApplication application = QApplication.initialize("PacketTranslater", new String[0]);
         QApplication.setStyle("Fusion");
         QFont font = new QFont();
         font.setFamilies(List.of("Segoe UI", "Microsoft YaHei UI", "Noto Sans CJK SC", "sans-serif"));

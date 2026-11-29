@@ -1,15 +1,9 @@
 package org.packettranslater.launcher;
 
-import java.awt.BorderLayout;
-import java.awt.Button;
-import java.awt.Dialog;
-import java.awt.EventQueue;
-import java.awt.Frame;
-import java.awt.GraphicsEnvironment;
-import java.awt.Panel;
-import java.awt.TextArea;
+import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
@@ -18,12 +12,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Enumeration;
+import java.util.*;
 import java.util.List;
-import java.util.Locale;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.stream.Collectors;
@@ -65,11 +55,12 @@ public final class WindowsJarLauncher {
                     javaBin.resolve(desktop ? "javaw.exe" : "java.exe").toString(),
                     "--enable-native-access=ALL-UNNAMED",
                     "-Dpackettranslater.qtHome=" + work.resolve("qt"),
-                    "-cp", work.resolve("lib").resolve("*").toString(),
+                    "-cp", work.resolve("lib") + File.separator + "*",
                     "org.packettranslater.Main"
             ));
             command.addAll(Arrays.asList(args));
             ProcessBuilder builder = new ProcessBuilder(command);
+            WindowsJava.usePrivateTemp(builder, work);
             Path log = work.resolve("startup.log");
             if (desktop) {
                 builder.redirectErrorStream(true).redirectOutput(log.toFile());

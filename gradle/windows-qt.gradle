@@ -66,8 +66,4 @@ tasks.register('prepareWindowsQt', Sync) {
                     : new RelativePath(true, 'bin', name)
         }
     }
-    from('gradle/qt-LGPL-3.0-only.txt') {
-        into 'licenses'
-        rename { 'LGPL-3.0-only.txt' }
-    }
 }
