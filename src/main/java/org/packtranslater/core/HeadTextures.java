@@ -97,7 +97,7 @@ final class HeadTextures {
             return null;
         }
         String id = relative(root, texture).replaceFirst("^assets/", "").replace("/textures/entity/", "/");
-        String file = "packettranslater/heads/" + id.substring(0, id.length() - 4);
+        String file = "packtranslater/heads/" + id.substring(0, id.length() - 4);
         String folder = target < 4 ? "items" : "item";
         Path alias = root.resolve("assets/minecraft/textures/" + folder + "/" + file + ".png");
         if (copyMissing(texture, alias)) {

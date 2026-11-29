@@ -28,7 +28,7 @@ public final class PackConverter {
     public static ConversionReport convert(Path input, Path output, Options options, Consumer<String> progress) throws IOException {
         Path source = input.toRealPath();
         Path destination = validateOutput(source, output);
-        Path work = Files.createTempDirectory("packettranslater-");
+        Path work = Files.createTempDirectory("packtranslater-");
         try {
             progress.accept("读取源包");
             Path root = unpack(source, work.resolve("input"));
@@ -68,7 +68,7 @@ public final class PackConverter {
     }
 
     public static Probe probe(Path source) throws IOException {
-        Path work = Files.createTempDirectory("packettranslater-probe-");
+        Path work = Files.createTempDirectory("packtranslater-probe-");
         try {
             Path unpacked = work.resolve("input");
             Path root = unpack(source.toRealPath(), unpacked);

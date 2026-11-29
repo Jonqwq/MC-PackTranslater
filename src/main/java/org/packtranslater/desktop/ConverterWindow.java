@@ -42,7 +42,7 @@ final class ConverterWindow extends QWidget {
 
     ConverterWindow() {
         setObjectName("window");
-        setWindowTitle("PacketTranslater");
+        setWindowTitle("PackTranslater");
         setMinimumWidth(620);
         setAcceptDrops(true);
 
@@ -165,7 +165,7 @@ final class ConverterWindow extends QWidget {
         int processors = Runtime.getRuntime().availableProcessors();
         int defaultWorkers = Math.min(2, processors);
         QSettings settings = new QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
-                "PacketTranslater", "PacketTranslater", this);
+                "PackTranslater", "PackTranslater", this);
         Object saved = settings.value(PARALLELISM_SETTING, defaultWorkers);
         int preferred;
         try {

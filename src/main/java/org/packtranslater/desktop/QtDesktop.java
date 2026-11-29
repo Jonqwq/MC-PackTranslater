@@ -57,7 +57,7 @@ public final class QtDesktop {
             }
             style = new String(input.readAllBytes(), StandardCharsets.UTF_8);
         }
-        QApplication application = QApplication.initialize("PacketTranslater", new String[0]);
+        QApplication application = QApplication.initialize("PackTranslater", new String[0]);
         QApplication.setStyle("Fusion");
         QFont font = new QFont();
         font.setFamilies(List.of("Segoe UI", "Microsoft YaHei UI", "Noto Sans CJK SC", "sans-serif"));
@@ -67,7 +67,7 @@ public final class QtDesktop {
     }
 
     private static Path runtimeHome() {
-        String configured = System.getProperty("packettranslater.qtHome");
+        String configured = System.getProperty("packtranslater.qtHome");
         if (configured != null && !configured.isBlank()) {
             return Path.of(configured).toAbsolutePath().normalize();
         }

@@ -13,7 +13,7 @@ def executableJar = tasks.register('windowsExecutableJar', Jar) {
     description = 'Builds the double-clickable Windows x64 JAR.'
     archiveFileName = applicationJar.flatMap { it.archiveFileName }
     destinationDirectory = layout.buildDirectory.dir('libs')
-    manifest.attributes('Main-Class': 'org.packettranslater.launcher.WindowsJarLauncher')
+    manifest.attributes('Main-Class': 'org.packtranslater.launcher.WindowsJarLauncher')
     from(sourceSets.launcher.output)
     from('LICENSE', 'NOTICE', 'README.md')
     from(installed) {

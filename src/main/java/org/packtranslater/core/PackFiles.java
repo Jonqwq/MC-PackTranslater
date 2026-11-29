@@ -171,7 +171,7 @@ final class PackFiles {
 
     static void export(Path root, Path destination, boolean folder) throws IOException {
         Files.createDirectories(destination.getParent());
-        Path staging = Files.createTempDirectory(destination.getParent(), ".packettranslater-");
+        Path staging = Files.createTempDirectory(destination.getParent(), ".packtranslater-");
         try {
             Path artifact = staging.resolve("pack");
             if (folder) {

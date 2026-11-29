@@ -27,8 +27,8 @@ public final class CommandLine {
     private static void execute(String[] args) throws IOException {
         if (args.length == 0 || List.of(args).contains("--help") || List.of(args).contains("-h")) {
             System.out.print("""
-                    PacketTranslater · Minecraft Java 资源包转换器
-                    PacketTranslater <源 ZIP 或文件夹> [输出] [选项]
+                    PackTranslater · Minecraft Java 资源包转换器
+                    PackTranslater <源 ZIP 或文件夹> [输出] [选项]
                       --from <版本|auto>     源版本，默认读取 pack.mcmeta
                       --to <版本>            目标版本，默认 26.4（快照别名）
                       --folder               导出为文件夹

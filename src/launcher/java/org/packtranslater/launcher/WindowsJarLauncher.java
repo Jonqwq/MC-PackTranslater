@@ -47,16 +47,16 @@ public final class WindowsJarLauncher {
         if (!System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")) {
             throw new IOException("这个可执行 JAR 适用于 Windows x64。");
         }
-        Path work = Files.createTempDirectory("PacketTranslater-");
+        Path work = Files.createTempDirectory("packtranslater-");
         try {
             Path javaBin = WindowsJava.findBin(work.resolve("java-probe.log"));
             unpack(work);
             List<String> command = new ArrayList<>(Arrays.asList(
                     javaBin.resolve(desktop ? "javaw.exe" : "java.exe").toString(),
                     "--enable-native-access=ALL-UNNAMED",
-                    "-Dpackettranslater.qtHome=" + work.resolve("qt"),
+                    "-Dpacktranslater.qtHome=" + work.resolve("qt"),
                     "-cp", work.resolve("lib") + File.separator + "*",
-                    "org.packettranslater.Main"
+                    "org.packtranslater.Main"
             ));
             command.addAll(Arrays.asList(args));
             ProcessBuilder builder = new ProcessBuilder(command);
@@ -114,19 +114,19 @@ public final class WindowsJarLauncher {
         try (InputStream input = Files.newInputStream(log)) {
             int size = input.read(details);
             String text = size <= 0 ? "" : new String(details, 0, size, StandardCharsets.UTF_8).trim();
-            return "PacketTranslater 退出，退出码为 " + status + "。"
+            return "PackTranslater 退出，退出码为 " + status + "。"
                     + (text.isEmpty() ? "" : "\n\n" + text);
         }
     }
 
     private static void reportFailure(String message, boolean desktop) {
-        System.err.println("PacketTranslater 启动失败：" + message);
+        System.err.println("PackTranslater 启动失败：" + message);
         if (!desktop || GraphicsEnvironment.isHeadless()) {
             return;
         }
         try {
             EventQueue.invokeAndWait(() -> {
-                Dialog dialog = new Dialog((Frame) null, "PacketTranslater 启动失败", true);
+                Dialog dialog = new Dialog((Frame) null, "PackTranslater 启动失败", true);
                 TextArea details = new TextArea(message, 7, 56, TextArea.SCROLLBARS_VERTICAL_ONLY);
                 details.setEditable(false);
                 dialog.add(details, BorderLayout.CENTER);

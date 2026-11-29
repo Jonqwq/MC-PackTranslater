@@ -2,7 +2,7 @@ plugins {
     id 'application'
 }
 
-group = 'org.packettranslater'
+group = 'org.packtranslater'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -42,7 +42,7 @@ dependencies {
 }
 
 application {
-    mainClass = 'org.packettranslater.Main'
+    mainClass = 'org.packtranslater.Main'
     applicationDefaultJvmArgs = desktopJvmArgs
 }
 
@@ -52,11 +52,11 @@ tasks.withType(JavaExec).configureEach {
         jvmArgs desktopJvmArgs
     }
     if (qtHome.isPresent()) {
-        systemProperty 'packettranslater.qtHome', file(qtHome.get()).absolutePath
+        systemProperty 'packtranslater.qtHome', file(qtHome.get()).absolutePath
     } else if (provisionWindowsQt) {
         def runtime = tasks.named('prepareWindowsQt', Sync)
         dependsOn runtime
-        systemProperty 'packettranslater.qtHome', layout.buildDirectory.dir('qt-runtime').get().asFile.absolutePath
+        systemProperty 'packtranslater.qtHome', layout.buildDirectory.dir('qt-runtime').get().asFile.absolutePath
     }
 }
 
