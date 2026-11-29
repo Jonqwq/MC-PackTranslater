@@ -1,6 +1,6 @@
-# PacketTranslater
+# PackTranslater
 
-Fast Pack 的 Java 移植版，适用于 Minecraft Java Edition 的 ZIP 资源包和解压目录。使用上游版本表，涵盖 1.7.10 至 26.4 系列快照。可升级、降级或重新整理同版本资源包。
+适用于 Minecraft Java Edition 的 ZIP 资源包和解压目录。使用上游版本表，涵盖 1.7.10 至 26.4 系列快照。可升级、降级或重新整理同版本资源包。
 
 ## 运行桌面版
 
