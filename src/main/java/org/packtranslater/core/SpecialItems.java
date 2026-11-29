@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -12,10 +12,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackJson.*;
-import static org.packettranslater.core.ResourceRules.modelNode;
-import static org.packettranslater.core.ResourceRules.wrap;
+import static org.packtranslater.core.PackFiles.files;
+import static org.packtranslater.core.PackFiles.relative;
+import static org.packtranslater.core.PackJson.*;
+import static org.packtranslater.core.ResourceRules.modelNode;
+import static org.packtranslater.core.ResourceRules.wrap;
 
 final class SpecialItems {
     private static final List<String> COLORS = array(TextureNames.TABLES.get("colors")).asList().stream()

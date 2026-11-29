@@ -1,11 +1,11 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import java.util.List;
 
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackJson.*;
 
 public final class Versions {
     public record Profile(String id, int major, int minor, String kind) {

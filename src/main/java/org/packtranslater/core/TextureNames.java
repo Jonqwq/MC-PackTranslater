@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonObject;
 
@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackJson.*;
 
 final class TextureNames {
     record Rule(Pattern pattern, String replacement) {}

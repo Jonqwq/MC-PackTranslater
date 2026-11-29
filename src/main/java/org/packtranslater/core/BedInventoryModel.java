@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 
 import java.util.List;
 
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackJson.*;
 
 final class BedInventoryModel {
     private BedInventoryModel() {}

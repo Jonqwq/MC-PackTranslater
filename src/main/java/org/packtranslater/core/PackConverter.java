@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonObject;
 
@@ -11,8 +11,8 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackFiles.*;
+import static org.packtranslater.core.PackJson.*;
 
 public final class PackConverter {
     public record Options(Versions.Profile source, Versions.Profile target, boolean folder, boolean lowercase,

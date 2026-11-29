@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonObject;
 
@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackImages.*;
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackFiles.*;
+import static org.packtranslater.core.PackImages.*;
+import static org.packtranslater.core.PackJson.*;
 
 final class AtlasRules {
     private AtlasRules() {}

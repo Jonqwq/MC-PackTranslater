@@ -1,9 +1,9 @@
-package org.packettranslater;
+package org.packtranslater;
 
-import org.packettranslater.cli.CommandLine;
-import org.packettranslater.desktop.QtDesktop;
+import org.packtranslater.cli.CommandLine;
+import org.packtranslater.desktop.QtDesktop;
 
-import java.awt.GraphicsEnvironment;
+import java.awt.*;
 import java.io.Console;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;

@@ -1,4 +1,4 @@
-package org.packettranslater.desktop;
+package org.packtranslater.desktop;
 
 import io.qt.core.QCoreApplication;
 import io.qt.gui.QFont;

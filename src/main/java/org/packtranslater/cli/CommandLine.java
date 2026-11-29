@@ -1,8 +1,8 @@
-package org.packettranslater.cli;
+package org.packtranslater.cli;
 
-import org.packettranslater.core.ConversionReport;
-import org.packettranslater.core.PackConverter;
-import org.packettranslater.core.Versions;
+import org.packtranslater.core.ConversionReport;
+import org.packtranslater.core.PackConverter;
+import org.packtranslater.core.Versions;
 
 import java.io.IOException;
 import java.nio.file.Files;

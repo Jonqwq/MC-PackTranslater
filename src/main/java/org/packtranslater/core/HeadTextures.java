@@ -1,18 +1,18 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
-import java.awt.AlphaComposite;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackImages.*;
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackFiles.*;
+import static org.packtranslater.core.PackImages.*;
+import static org.packtranslater.core.PackJson.*;
 
 final class HeadTextures {
     record Head(String legacyModel, String modernModel, String kind, String icon, String entity) {}

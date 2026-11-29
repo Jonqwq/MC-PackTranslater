@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

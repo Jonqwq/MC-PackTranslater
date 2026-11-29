@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -11,12 +11,12 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.packettranslater.core.SpecialItems.isSpecial;
-
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackJson.*;
-import static org.packettranslater.core.ResourceRules.modelNode;
-import static org.packettranslater.core.ResourceRules.wrap;
+import static org.packtranslater.core.PackFiles.files;
+import static org.packtranslater.core.PackFiles.relative;
+import static org.packtranslater.core.PackJson.*;
+import static org.packtranslater.core.ResourceRules.modelNode;
+import static org.packtranslater.core.ResourceRules.wrap;
+import static org.packtranslater.core.SpecialItems.isSpecial;
 
 final class ItemDefinitions {
     private static final class References {

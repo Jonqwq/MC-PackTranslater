@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import java.nio.file.Path;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -14,8 +14,8 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackFiles.*;
+import static org.packtranslater.core.PackJson.*;
 
 final class ResourceRules {
     private static final JsonObject LEGACY_MODELS = data("legacy-models").getAsJsonObject();

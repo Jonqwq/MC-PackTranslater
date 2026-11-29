@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -7,8 +7,9 @@ import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.List;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackImages.*;
+import static org.packtranslater.core.PackFiles.backup;
+import static org.packtranslater.core.PackFiles.files;
+import static org.packtranslater.core.PackImages.*;
 
 /** UV conversion based on Fast Pack's GPL-3.0-only beds.rs. */
 final class BedTextures {

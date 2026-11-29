@@ -1,4 +1,4 @@
-package org.packettranslater.launcher;
+package org.packtranslater.launcher;
 
 import java.awt.*;
 import java.awt.event.WindowAdapter;

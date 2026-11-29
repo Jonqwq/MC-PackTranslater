@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import java.io.IOException;
 import java.io.InputStream;

@@ -1,4 +1,4 @@
-package org.packettranslater.launcher;
+package org.packtranslater.launcher;
 
 import java.io.File;
 import java.io.IOException;

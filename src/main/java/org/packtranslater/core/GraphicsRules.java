@@ -1,4 +1,4 @@
-package org.packettranslater.core;
+package org.packtranslater.core;
 
 import com.google.gson.JsonObject;
 
@@ -9,8 +9,8 @@ import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import static org.packettranslater.core.PackFiles.*;
-import static org.packettranslater.core.PackJson.*;
+import static org.packtranslater.core.PackFiles.*;
+import static org.packtranslater.core.PackJson.*;
 
 final class GraphicsRules {
     private static final Pattern SHADER = Pattern.compile("assets/[^/]+/(?:shaders|post_effect)/.+\\.(?:vsh|fsh|gsh|csh|glsl|json|properties)");

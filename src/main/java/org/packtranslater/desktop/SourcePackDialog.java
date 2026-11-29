@@ -1,18 +1,10 @@
-package org.packettranslater.desktop;
+package org.packtranslater.desktop;
 
 import io.qt.core.QDir;
 import io.qt.core.QStandardPaths;
 import io.qt.core.Qt;
 import io.qt.gui.QFileSystemModel;
-import io.qt.widgets.QAbstractItemView;
-import io.qt.widgets.QDialog;
-import io.qt.widgets.QHBoxLayout;
-import io.qt.widgets.QLabel;
-import io.qt.widgets.QLineEdit;
-import io.qt.widgets.QPushButton;
-import io.qt.widgets.QTreeView;
-import io.qt.widgets.QVBoxLayout;
-import io.qt.widgets.QWidget;
+import io.qt.widgets.*;
 
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
