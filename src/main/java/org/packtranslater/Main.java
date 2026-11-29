@@ -9,8 +9,6 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
 public final class Main {
-    private Main() {}
-
     public static void main(String[] args) {
         if (!interactiveConsole()) {
             System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
